@@ -2,16 +2,15 @@
 
 ## Project Overview
 
-This repository implements a full-stack CSV processing system built as a job assignment submission. Users upload CSV files through a React + Vite frontend, and the backend processes each file asynchronously with Celery. The system tracks job lifecycle states (`queued`, `processing`, `done`, `failed`) and reports row-level progress until the validated CSV file is ready for download.
+This repository implements a full-stack CSV processing system. Users upload CSV files through a React + Vite frontend, and the backend processes each file asynchronously with Celery. The system tracks job lifecycle states (`queued`, `processing`, `done`, `failed`) and reports row-level progress until the validated CSV file is ready for download.
 
 ## Features
 
 - Upload CSV files and receive a job ID immediately
 - Asynchronous background processing using Celery and Redis
-- Real-time job polling from the frontend every 2 seconds
 - Progress tracking for processed rows vs total rows
 - Validation of each row for required fields, date format, and numeric amounts
-- Graceful handling of malformed CSV files and missing headers
+- Graceful handling of malformed CSV files
 - Duplicate upload prevention via SHA-256 file hashing
 - Download of validated processed CSV from `processed/`
 - Persistent job state in PostgreSQL
